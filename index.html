@@ -68,7 +68,7 @@
   .list{ flex:1; min-width:0; padding:6px 0 }
   .badge{ display:inline-block; vertical-align:middle; margin-inline-start:6px; font-family:var(--head); background:var(--wine); color:#fff; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; position:relative; top:-3px }
 
-  .it{ display:flex; align-items:center; gap:6px; padding:14px 14px 14px 6px }
+  .it{ display:flex; align-items:center; gap:6px; padding:15px 16px }
   .it + .it{ border-top:1px dashed var(--line) }
   .it .tx{ flex:1; min-width:0 }
   .it h3{ font-family:var(--head); font-weight:900; font-size:21px; line-height:1.3; color:var(--wine) }
@@ -119,7 +119,6 @@
 </head>
 <body>
 <header class="hero">
-  <div class="hero-photo" style="background-image:url('assets/chicken.jpg')"></div>
   <div class="brand">حار <span>نار</span></div>
   <div class="slogan" id="slogan"></div>
   <div class="cta" id="cta"></div>
@@ -181,7 +180,6 @@ document.getElementById('menu').innerHTML = S.map(s => `
         ? `<div class="it" data-q="${(it.n + ' ' + s.title).toLowerCase()}"><div class="tx"><h3>${it.n}</h3></div>${prices(s, it)}</div>`
         : `<div class="it" data-q="${(it.n + ' ' + (it.d||'') + ' ' + s.title).toLowerCase()}">
             <div class="tx"><h3>${it.n}${s.isNew ? '<span class="badge">جديد</span>' : ''}</h3>${it.d ? `<p>${it.d}</p>` : ''}${prices(s, it)}</div>
-            ${img ? `<img class="pic" src="${img}" alt="${it.n}" loading="lazy">` : ''}
           </div>`; }).join('')}
     </div>
   </section>`).join('');
