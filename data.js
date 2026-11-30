@@ -189,3 +189,23 @@ window.MENU = {
     }
   ]
 };
+
+// صورة لكل وجبة (الملفات في assets/items). قسم بدون صورة = ما بتطلع صورة.
+window.MENU.photos = {
+  shawarma: "chickenmeal", meat: "meatmeal", mix: "mix", sandwich: "sandwich", italian: "italian",
+  saj: "saj", crispy: "crispy", broast: "broast", grills: "shish", farouj: "rotis", rice: "rice",
+  byName: {
+    "تشكن ديلوكس": "chsand", "فاهيتا صغير": "fajita", "فاهيتا كبير": "fajita", "تشكن الفريدو": "alfredo",
+    "سبيشل كوكتيل": "zinger", "ساندويش بطاطا": "fries", "زنجر فرنسي ١٠٠غ": "zinger", "زنجر فرنسي ٢٠٠غ": "zinger",
+    "زنجر سوبريم": "zinger", "كوردن بلو": "cordon", "هوت دوج": "hotdog", "تندر كراش صغير": "tender", "تندر كراش كبير": "tender",
+    "سماش برغر ١٠٠غ": "smash", "سماش برغر ٢٠٠غ": "smash", "سماش برغر ٣٠٠غ": "smash", "برغر ٧٠غ": "burger",
+    "سكالوب ٧٠غ": "escalope", "سكالوب ١٠٠غ": "escalope", "سموكي فليه باربكيو": "fillet", "كلاسيك فليه": "fillet",
+    "٦ قطع دجاج تركي": "grilled", "دجاجة تركي": "grilled", "نصف دجاجة تكا": "tikka", "دجاجة تكا": "tikka",
+    "نصف دجاجة تندوري": "tandoori", "دجاجة تندوري": "tandoori"
+  }
+};
+window.MENU.photoFor = (sec, item) => {
+  if (sec.compact) return null;
+  const k = window.MENU.photos.byName[item.n] || window.MENU.photos[sec.id];
+  return k ? `assets/items/${k}.jpg` : null;
+};
