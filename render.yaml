@@ -1,0 +1,17 @@
+# Render Blueprint: المنيو الإلكتروني لمطعم حار نار (موقع ثابت)
+services:
+  - type: web
+    name: har-nar-menu
+    runtime: static
+    buildCommand: echo "No build step"
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
