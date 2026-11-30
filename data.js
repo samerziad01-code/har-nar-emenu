@@ -11,7 +11,7 @@ window.MENU = {
   mealNote: "يُضاف على الوجبة مشروب غازي ٢٥٠ مل",
   sections: [
     {
-      id: "shawarma", title: "وجبات شاورما الدجاج", icon: "🌯",
+      id: "shawarma", title: "وجبات شاورما الدجاج", icon: "🌯", photo: "chicken.jpg", photoPos: "50% 45%",
       cols: ["السعر"],
       items: [
         { n: "وجبة عادي", d: "١ ساندويش ١٠٠غ + بطاطا مبهرة + ثومية + مخلل + خضار طازجة", p: [2.00] },
@@ -24,7 +24,7 @@ window.MENU = {
       ]
     },
     {
-      id: "meat", title: "وجبات شاورما اللحمة", icon: "🥩",
+      id: "meat", title: "وجبات شاورما اللحمة", icon: "🥩", photo: "meat.jpg", photoPos: "50% 55%",
       cols: ["السعر"],
       items: [
         { n: "وجبة عادي", d: "١ ساندويش ١٠٠غ + بطاطا مبهرة + طحينية + مخلل + خضار طازجة", p: [2.25] },
@@ -49,7 +49,7 @@ window.MENU = {
       ]
     },
     {
-      id: "sandwich", title: "ساندويش شاورما", icon: "🥙",
+      id: "sandwich", title: "ساندويش شاورما", icon: "🥙", photo: "sandwich.jpg", photoPos: "65% 55%",
       cols: ["دجاج", "لحمة"],
       items: [
         { n: "ساندويش صغير ٧٥غ", p: [0.70, 0.70] },
