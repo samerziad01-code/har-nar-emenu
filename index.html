@@ -20,14 +20,14 @@
     --white:#FFFFFF;
     --wine:#8A2333;
     --wine-2:#B04456;
-    --muted:#857C73;
-    --line:#EEE6DA;
+    --muted:#6F6760;
+    --line:#E7DDD0;
     --head:"Alexandria",sans-serif;
     --body:"IBM Plex Sans Arabic",sans-serif;
   }
   *{ box-sizing:border-box; margin:0; padding:0 }
   html{ scroll-behavior:smooth }
-  body{ font-family:var(--body); background:var(--beige); color:var(--black); font-size:17px; -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent }
+  body{ font-family:var(--body); background:var(--white); color:var(--black); font-size:17px; -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent }
   button,input{ font:inherit }
   a{ color:inherit }
 
@@ -57,47 +57,41 @@
   .tabs a{ flex:none; color:var(--beige); text-decoration:none; font-family:var(--head); font-weight:600; font-size:14.5px; padding:8px 14px; border-radius:999px; background:var(--charcoal-2); border:1px solid var(--charcoal-3); white-space:nowrap; transition:background .2s,color .2s }
   .tabs a.on{ background:var(--beige); color:var(--black); border-color:var(--beige) }
 
-  main{ max-width:720px; margin:0 auto; padding:18px 14px 110px }
-  .note{ display:flex; gap:10px; align-items:center; background:var(--white); border-right:5px solid var(--wine); border-radius:14px; padding:13px 15px; font-weight:600; font-size:15.5px; margin-bottom:24px }
+  main{ max-width:720px; margin:0 auto; padding:0 0 110px }
+  .note{ display:flex; gap:10px; align-items:center; background:var(--beige); padding:13px 18px; font-weight:600; font-size:15.5px }
 
-  /* ===== الأقسام ===== */
-  .sec{ margin-bottom:30px; scroll-margin-top:150px }
-  .sec-h{ display:flex; align-items:center; gap:10px; margin:0 2px 12px }
-  .sec-h h2{ font-family:var(--head); font-weight:800; font-size:24px; line-height:1.3 }
-  .sec-h .count{ margin-inline-start:auto; font-size:13px; font-weight:600; color:var(--muted); background:var(--white); border-radius:999px; padding:3px 10px }
-  .sec-h .bar-mark{ width:6px; height:26px; border-radius:3px; background:var(--wine); flex:none }
-  .badge{ font-family:var(--head); background:var(--wine); color:#fff; font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px }
-  .sec-note{ font-size:14.5px; color:var(--muted); font-weight:500; margin:-4px 2px 12px }
+  /* ===== القسم: شريط عمودي باسم القسم + الوجبات ===== */
+  .sec{ display:flex; align-items:stretch; scroll-margin-top:130px; border-bottom:10px solid var(--beige) }
+  .side{ width:58px; flex:none; background:var(--wine); position:relative }
+  .side span{ position:sticky; top:130px; display:block; padding:18px 0; margin:0 auto; writing-mode:vertical-rl; transform:rotate(180deg);
+    font-family:var(--head); font-weight:900; font-size:38px; line-height:58px; color:#fff; white-space:nowrap; letter-spacing:.5px }
+  .list{ flex:1; min-width:0; padding:6px 0 }
+  .badge{ display:inline-block; vertical-align:middle; margin-inline-start:6px; font-family:var(--head); background:var(--wine); color:#fff; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; position:relative; top:-3px }
 
-  .card{ background:var(--white); border-radius:20px; overflow:hidden; box-shadow:0 1px 0 var(--beige-2), 0 10px 24px rgba(60,40,20,.06) }
-  .banner{ position:relative; height:190px; overflow:hidden; background:var(--charcoal) }
-  .banner img{ width:100%; height:100%; object-fit:cover; display:block }
+  .it{ display:flex; align-items:center; gap:6px; padding:14px 14px 14px 6px }
+  .it + .it{ border-top:1px dashed var(--line) }
+  .it .tx{ flex:1; min-width:0 }
+  .it h3{ font-family:var(--head); font-weight:900; font-size:21px; line-height:1.3; color:var(--wine) }
+  .it p{ font-size:14.5px; line-height:1.6; color:var(--muted); font-weight:500; margin-top:3px }
+  .pic{ width:136px; height:136px; flex:none; object-fit:cover; border-radius:50%;
+    -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 58%, transparent 71%); mask-image:radial-gradient(circle at 50% 50%, #000 58%, transparent 71%) }
 
-  .item{ padding:16px 18px; border-bottom:1px solid var(--line) }
-  .item.has-img{ display:flex; gap:14px; align-items:flex-start; padding:14px 14px 14px 14px }
-  .item .txt{ flex:1; min-width:0 }
-  .thumb{ width:104px; height:104px; flex:none; border-radius:16px; object-fit:cover; background:var(--beige); box-shadow:0 6px 14px rgba(60,40,20,.12) }
-  @media (max-width:380px){ .thumb{ width:88px; height:88px } }
-  .item:last-child{ border-bottom:0 }
-  .item .top{ display:flex; align-items:baseline; gap:12px }
-  .item .n{ flex:1; font-family:var(--head); font-weight:700; font-size:18.5px; line-height:1.45 }
-  .item .one{ flex:none; font-family:var(--head); font-weight:800; font-size:19px; color:var(--wine); white-space:nowrap }
-  .cur{ font-family:var(--body); font-size:13px; font-weight:600; color:var(--muted); margin-inline-start:3px }
-  .item .d{ font-size:14.5px; line-height:1.75; color:var(--muted); font-weight:500; margin-top:3px }
+  /* جدول الأسعار: أعمدة بخطوط فاصلة زي المثال */
+  .pt{ display:inline-flex; margin-top:9px }
+  .pt > div{ text-align:center; padding:0 12px }
+  .pt > div:first-child{ padding-right:0 }
+  .pt > div + div{ border-right:2px solid var(--wine) }
+  .pt small{ display:block; font-family:var(--head); font-weight:700; font-size:12.5px; color:var(--black) }
+  .pt strong{ display:block; font-family:var(--head); font-weight:900; font-size:21px; color:var(--wine); line-height:1.25 }
+  .pt .na strong{ color:var(--beige-3); font-weight:600 }
+  .one{ margin-top:8px; font-family:var(--head); font-weight:900; font-size:24px; color:var(--wine) }
+  .one small{ font-family:var(--body); font-size:13px; font-weight:600; color:var(--muted); margin-inline-start:4px }
 
-  /* أكثر من سعر: جدول صغير مرتب */
-  .multi{ display:flex; margin-top:11px; border:1px solid var(--line); border-radius:12px; overflow:hidden }
-  .multi div{ flex:1; text-align:center; padding:6px 4px 7px; background:#FBF8F3 }
-  .multi div + div{ border-right:1px solid var(--line) }
-  .multi small{ display:block; font-size:12.5px; font-weight:600; color:var(--muted) }
-  .multi strong{ font-family:var(--head); font-size:17px; font-weight:800; color:var(--wine) }
-  .multi div.na strong{ color:var(--beige-3); font-weight:600 }
-
-  .grid2{ display:grid; grid-template-columns:1fr 1fr }
-  .grid2 .item{ border-left:1px solid var(--line); padding:13px 16px }
-  .grid2 .item:nth-child(2n){ border-left:0 }
-  .grid2 .item .n{ font-size:15.5px; font-weight:600 }
-  .grid2 .item .one{ font-size:16px }
+  /* المقبلات: قائمة بسيطة */
+  .sec.compact .list{ padding:4px 0 }
+  .sec.compact .it{ padding:10px 16px; align-items:baseline }
+  .sec.compact .it h3{ font-size:17px; color:var(--black); font-weight:700 }
+  .sec.compact .it .one{ margin:0; font-size:18px }
 
   .empty{ display:none; text-align:center; color:var(--muted); font-weight:600; padding:40px 10px }
 
@@ -117,11 +111,10 @@
   .fab{ position:fixed; left:16px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:30; display:flex; align-items:center; gap:8px; background:var(--wine); color:#fff; text-decoration:none; font-family:var(--head); font-weight:700; font-size:16px; padding:13px 19px; border-radius:999px; box-shadow:0 12px 28px rgba(138,35,51,.45) }
   .fab svg{ width:19px; height:19px }
 
-  .reveal{ opacity:0; transform:translateY(12px); transition:opacity .5s ease, transform .5s ease }
-  .reveal.in{ opacity:1; transform:none }
-  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .reveal{opacity:1;transform:none;transition:none} }
-  @media (max-width:520px){ .grid2{grid-template-columns:1fr} .grid2 .item{border-left:0} }
-  @media (max-width:380px){ .brand{font-size:54px} }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+  @media (max-width:440px){ .pic{ width:108px; height:108px } .pt > div{ padding:0 8px } .pt strong{ font-size:18.5px } .pt small{ font-size:11.5px } .it h3{ font-size:19.5px } .it p{ font-size:13.5px } }
+  @media (max-width:380px){ .brand{font-size:54px} .pic{ width:92px; height:92px } .side{ width:50px } .side span{ font-size:32px; line-height:50px } .it h3{ font-size:18px } .pt > div{ padding:0 6px } .pt strong{ font-size:17px } }
+  @media (min-width:600px){ .pic{ width:170px; height:170px } }
 </style>
 </head>
 <body>
@@ -174,29 +167,23 @@ document.getElementById('fab').innerHTML = `${ICON.phone} اتصل`;
 document.getElementById('tabs').innerHTML = S.map((s,i) =>
   `<a href="#${s.id}" data-id="${s.id}" class="${i===0?'on':''}">${short(s.title)}</a>`).join('');
 
-function priceHTML(s, it){
-  if (s.cols.length === 1) return '';
-  return `<div class="multi">${it.p.map((v,i) => v == null
-    ? `<div class="na"><small>${s.cols[i]}</small><strong>—</strong></div>`
-    : `<div><small>${s.cols[i]}</small><strong>${fmt(v)}</strong></div>`).join('')}</div>`;
+function prices(s, it){
+  if (s.cols.length === 1) return `<div class="one">${fmt(it.p[0])}<small>د.أ</small></div>`;
+  return `<div class="pt">${it.p.map((v,i) => v == null
+    ? `<div class="na"><small>${s.cols[i].replace('وجبة دبل','دبل')}</small><strong>—</strong></div>`
+    : `<div><small>${s.cols[i].replace('وجبة دبل','دبل')}</small><strong>${fmt(v)}</strong></div>`).join('')}</div>`;
 }
 document.getElementById('menu').innerHTML = S.map(s => `
-  <section class="sec reveal" id="${s.id}">
-    <div class="sec-h"><span class="bar-mark"></span><h2>${s.title}</h2>${s.isNew ? '<span class="badge">جديد</span>' : ''}<span class="count">${s.items.length} ${s.items.length > 10 ? 'صنف' : 'أصناف'}</span></div>
-    ${s.secNote ? `<div class="sec-note">${s.secNote}</div>` : ''}
-    <div class="card">
-      <div class="${s.compact ? 'grid2' : ''}">
-      ${s.items.map(it => { const img = M.photoFor(s, it); return `
-        <div class="item${img ? ' has-img' : ''}" data-q="${(it.n + ' ' + (it.d||'') + ' ' + s.title).toLowerCase()}">
-          <div class="txt">
-            <div class="top"><div class="n">${it.n}</div>
-              ${s.cols.length === 1 ? `<div class="one">${fmt(it.p[0])}<span class="cur">د.أ</span></div>` : ''}</div>
-            ${it.d && !s.compact ? `<div class="d">${it.d}</div>` : ''}
-            ${priceHTML(s, it)}
-          </div>
-          ${img ? `<img class="thumb" src="${img}" alt="${it.n}" loading="lazy">` : ''}
-        </div>`; }).join('')}
-      </div></div>
+  <section class="sec${s.compact ? ' compact' : ''}" id="${s.id}">
+    <div class="side"><span>${short(s.title)}</span></div>
+    <div class="list">
+      ${s.items.map(it => { const img = M.photoFor(s, it); return s.compact
+        ? `<div class="it" data-q="${(it.n + ' ' + s.title).toLowerCase()}"><div class="tx"><h3>${it.n}</h3></div>${prices(s, it)}</div>`
+        : `<div class="it" data-q="${(it.n + ' ' + (it.d||'') + ' ' + s.title).toLowerCase()}">
+            <div class="tx"><h3>${it.n}${s.isNew ? '<span class="badge">جديد</span>' : ''}</h3>${it.d ? `<p>${it.d}</p>` : ''}${prices(s, it)}</div>
+            ${img ? `<img class="pic" src="${img}" alt="${it.n}" loading="lazy">` : ''}
+          </div>`; }).join('')}
+    </div>
   </section>`).join('');
 
 document.getElementById('foot').innerHTML =
@@ -214,7 +201,7 @@ q.addEventListener('input', () => {
   let any = false;
   document.querySelectorAll('.sec').forEach(sec => {
     let n = 0;
-    sec.querySelectorAll('.item').forEach(it => { const ok = !v || it.dataset.q.includes(v); it.style.display = ok ? '' : 'none'; if (ok) n++; });
+    sec.querySelectorAll('.it').forEach(it => { const ok = !v || it.dataset.q.includes(v); it.style.display = ok ? '' : 'none'; if (ok) n++; });
     sec.style.display = n ? '' : 'none'; if (n) any = true;
   });
   document.getElementById('empty').style.display = any ? 'none' : 'block';
@@ -229,12 +216,8 @@ function setOn(id){
   if (on && window.scrollY > 80) bar.scrollTo({ left: on.offsetLeft - (bar.clientWidth - on.clientWidth) / 2 });
 }
 const spy = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setOn(e.target.id)),
-  { rootMargin:'-170px 0px -65% 0px' });
+  { rootMargin:'-150px 0px -65% 0px' });
 document.querySelectorAll('.sec').forEach(s => spy.observe(s));
-
-/* ظهور ناعم */
-const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); rv.unobserve(e.target); } }), { rootMargin:'0px 0px -8% 0px' });
-document.querySelectorAll('.reveal').forEach(el => rv.observe(el));
 </script>
 </body>
 </html>
