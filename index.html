@@ -3,123 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#121111">
+<meta name="theme-color" content="#D21F26">
 <title>منيو حار نار</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
+  /* نفس فكرة منيو المثال: أبيض، شريط عمودي ملوّن باسم القسم، أسماء الوجبات عريضة بالأحمر، جدول أسعار بخطوط فاصلة */
   :root{
-    --black:#121111;
-    --charcoal:#232120;
-    --charcoal-2:#2F2C2A;
-    --charcoal-3:#3D3936;
-    --beige:#EFE6D8;
-    --beige-2:#E2D3BC;
-    --beige-3:#C9B79C;
-    --white:#FFFFFF;
-    --wine:#8A2333;
-    --wine-2:#B04456;
-    --muted:#6F6760;
-    --line:#E7DDD0;
-    --head:"Alexandria",sans-serif;
+    --red:#D21F26;
+    --red-dark:#A9161C;
+    --orange:#F29A0E;
+    --ink:#1D1D1B;
+    --text:#3A3A3A;
+    --muted:#8C8C8C;
+    --line:#E8E8E8;
+    --paper:#FFFFFF;
+    --head:"Cairo",sans-serif;
     --body:"IBM Plex Sans Arabic",sans-serif;
   }
   *{ box-sizing:border-box; margin:0; padding:0 }
   html{ scroll-behavior:smooth }
-  body{ font-family:var(--body); background:var(--white); color:var(--black); font-size:17px; -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent }
+  body{ font-family:var(--body); background:var(--paper); color:var(--ink); -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent }
   button,input{ font:inherit }
   a{ color:inherit }
 
-  /* ===== الواجهة ===== */
-  .hero{ position:relative; background:var(--black); color:var(--white); text-align:center; padding:44px 20px 30px; overflow:hidden; isolation:isolate }
-  .hero-photo{ position:absolute; inset:0; z-index:-2; background-size:cover; background-position:50% 40%; opacity:.30 }
-  .hero::before{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(18,17,17,.35) 0%, rgba(18,17,17,.75) 60%, var(--black) 100%) }
-  .brand{ font-family:var(--head); font-weight:900; font-size:62px; line-height:1.05; letter-spacing:-.5px }
-  .brand span{ color:var(--beige-2) }
-  .slogan{ font-family:var(--head); font-weight:700; font-size:20px; color:var(--beige-3); margin-top:14px }
-  .cta{ display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:360px; margin:24px auto 0 }
-  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; font-family:var(--head); font-weight:700; font-size:16px; padding:13px 14px; border-radius:14px; border:0; cursor:pointer }
-  .btn svg{ width:19px; height:19px; flex:none }
-  .btn.primary{ background:var(--beige); color:var(--black) }
-  .btn.ghost{ background:rgba(255,255,255,.08); color:var(--white); border:1px solid rgba(255,255,255,.16) }
-  .btn.wine{ background:var(--wine); color:#fff }
+  /* ===== الراس ===== */
+  .top{ text-align:center; padding:26px 18px 18px; border-bottom:6px solid var(--red) }
+  .brand{ font-family:var(--head); font-weight:900; font-size:58px; line-height:1.05; color:var(--red) }
+  .slogan{ font-family:var(--head); font-weight:800; font-size:18px; color:var(--ink); margin-top:6px }
+  .cta{ display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:360px; margin:18px auto 0 }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; font-family:var(--head); font-weight:800; font-size:16px; padding:11px 14px; border-radius:10px; border:2px solid var(--red) }
+  .btn svg{ width:18px; height:18px; flex:none }
+  .btn.fill{ background:var(--red); color:#fff }
+  .btn.line{ background:#fff; color:var(--red) }
   .btn b{ direction:ltr; unicode-bidi:isolate }
 
   /* ===== البحث + الأقسام ===== */
-  .bar{ position:sticky; top:0; z-index:20; background:rgba(35,33,32,.97); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:0 10px 24px rgba(0,0,0,.18) }
-  .search{ padding:12px 14px 4px; position:relative }
-  .search input{ width:100%; border:0; outline:0; background:var(--charcoal-3); color:var(--white); border-radius:12px; padding:12px 44px 12px 14px; font-size:16px; font-weight:500 }
-  .search input::placeholder{ color:#A59D93 }
-  .search svg{ position:absolute; right:27px; top:50%; transform:translateY(-35%); width:19px; height:19px; color:#A59D93 }
-  .tabs{ display:flex; gap:8px; overflow-x:auto; padding:10px 14px 12px; scrollbar-width:none }
+  .bar{ position:sticky; top:0; z-index:20; background:rgba(255,255,255,.97); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid var(--line) }
+  .search{ padding:10px 14px 2px; position:relative }
+  .search input{ width:100%; border:0; outline:0; background:#F3F3F3; color:var(--ink); border-radius:10px; padding:11px 42px 11px 14px; font-size:16px; font-weight:500 }
+  .search svg{ position:absolute; right:26px; top:50%; transform:translateY(-35%); width:18px; height:18px; color:var(--muted) }
+  .tabs{ display:flex; gap:8px; overflow-x:auto; padding:9px 14px 11px; scrollbar-width:none }
   .tabs::-webkit-scrollbar{ display:none }
-  .tabs a{ flex:none; color:var(--beige); text-decoration:none; font-family:var(--head); font-weight:600; font-size:14.5px; padding:8px 14px; border-radius:999px; background:var(--charcoal-2); border:1px solid var(--charcoal-3); white-space:nowrap; transition:background .2s,color .2s }
-  .tabs a.on{ background:var(--beige); color:var(--black); border-color:var(--beige) }
+  .tabs a{ flex:none; text-decoration:none; font-family:var(--head); font-weight:800; font-size:14.5px; padding:6px 14px; border-radius:999px; border:2px solid var(--red); color:var(--red); white-space:nowrap }
+  .tabs a.on{ background:var(--red); color:#fff }
 
-  main{ max-width:720px; margin:0 auto; padding:0 0 110px }
-  .note{ display:flex; gap:10px; align-items:center; background:var(--beige); padding:13px 18px; font-weight:600; font-size:15.5px }
+  .note{ font-family:var(--head); font-weight:900; font-size:15px; color:var(--orange); text-align:center; padding:12px 16px 4px }
 
-  /* ===== القسم: شريط عمودي باسم القسم + الوجبات ===== */
-  .sec{ display:flex; align-items:stretch; scroll-margin-top:130px; border-bottom:10px solid var(--beige) }
-  .side{ width:58px; flex:none; background:var(--wine); position:relative }
-  .side span{ position:sticky; top:130px; display:block; padding:18px 0; margin:0 auto; writing-mode:vertical-rl; transform:rotate(180deg);
-    font-family:var(--head); font-weight:900; font-size:38px; line-height:58px; color:#fff; white-space:nowrap; letter-spacing:.5px }
-  .list{ flex:1; min-width:0; padding:6px 0 }
-  .badge{ display:inline-block; vertical-align:middle; margin-inline-start:6px; font-family:var(--head); background:var(--wine); color:#fff; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; position:relative; top:-3px }
+  /* ===== المجموعة: شريط عمودي + المحتوى ===== */
+  .grp{ display:flex; align-items:stretch; margin-top:14px; --acc:var(--red) }
+  .grp.chicken{ --acc:var(--orange) }
+  .side{ width:66px; flex:none; background:var(--acc); display:flex; flex-direction:column; justify-content:flex-end }
+  .side span{ position:sticky; bottom:14px; display:block; padding:16px 0 8px; margin:0 auto; writing-mode:sideways-lr;
+    font-family:var(--head); font-weight:900; font-size:60px; line-height:66px; color:#fff; white-space:nowrap }
+  @supports not (writing-mode:sideways-lr){ .side span{ writing-mode:vertical-rl; transform:rotate(180deg) } }
+  .body{ flex:1; min-width:0 }
 
-  .it{ display:flex; align-items:center; gap:6px; padding:15px 16px }
-  .it + .it{ border-top:1px dashed var(--line) }
-  .it .tx{ flex:1; min-width:0 }
-  .it h3{ font-family:var(--head); font-weight:900; font-size:21px; line-height:1.3; color:var(--wine) }
-  .it p{ font-size:14.5px; line-height:1.6; color:var(--muted); font-weight:500; margin-top:3px }
-  .pic{ width:136px; height:136px; flex:none; object-fit:cover; border-radius:50%;
-    -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 58%, transparent 71%); mask-image:radial-gradient(circle at 50% 50%, #000 58%, transparent 71%) }
+  /* البانر الأحمر للقسم الفرعي (زي SMASH BURGER بالمثال) */
+  .ban{ display:flex; align-items:center; gap:10px; background:var(--acc); color:#fff; padding:7px 16px 8px; margin:16px 0 4px; scroll-margin-top:118px }
+  .body > .ban:first-child{ margin-top:0 }
+  .ban h2{ flex:1; font-family:var(--head); font-weight:900; font-size:27px; line-height:1.25 }
+  .ban .new{ font-family:var(--head); font-weight:900; font-size:13px; background:#fff; color:var(--acc); border-radius:6px; padding:1px 8px }
+  .anchor{ display:block; height:0; scroll-margin-top:118px }
 
-  /* جدول الأسعار: أعمدة بخطوط فاصلة زي المثال */
-  .pt{ display:inline-flex; margin-top:9px }
-  .pt > div{ text-align:center; padding:0 12px }
-  .pt > div:first-child{ padding-right:0 }
-  .pt > div + div{ border-right:2px solid var(--wine) }
-  .pt small{ display:block; font-family:var(--head); font-weight:700; font-size:12.5px; color:var(--black) }
-  .pt strong{ display:block; font-family:var(--head); font-weight:900; font-size:21px; color:var(--wine); line-height:1.25 }
-  .pt .na strong{ color:var(--beige-3); font-weight:600 }
-  .one{ margin-top:8px; font-family:var(--head); font-weight:900; font-size:24px; color:var(--wine) }
-  .one small{ font-family:var(--body); font-size:13px; font-weight:600; color:var(--muted); margin-inline-start:4px }
+  /* الوجبة */
+  .it{ padding:14px 16px 14px 14px }
+  .it + .it{ border-top:1px solid var(--line) }
+  .it h3{ font-family:var(--head); font-weight:900; font-size:25px; line-height:1.2; color:var(--acc) }
+  .it p{ font-size:14.5px; line-height:1.55; color:var(--text); font-weight:500; margin-top:3px }
 
-  /* المقبلات: قائمة بسيطة */
-  .sec.compact .list{ padding:4px 0 }
-  .sec.compact .it{ padding:10px 16px; align-items:baseline }
-  .sec.compact .it h3{ font-size:17px; color:var(--black); font-weight:700 }
-  .sec.compact .it .one{ margin:0; font-size:18px }
+  /* جدول الأسعار: عناوين الأعمدة فوق، خطوط عمودية ملوّنة بين الأعمدة، والأسعار عريضة */
+  .pt{ display:flex; align-items:stretch; margin-top:9px; width:fit-content }
+  .pt .ic{ display:flex; flex-direction:column; justify-content:flex-end; gap:2px; padding-left:8px }
+  .pt .ic svg{ width:30px; height:26px; color:#4A4A4A }
+  .pt .col{ text-align:center; padding:0 11px }
+  .pt .col + .col{ border-right:2.5px solid var(--acc) }
+  .pt small{ display:block; font-family:var(--head); font-weight:800; font-size:13px; color:var(--ink); line-height:1.3 }
+  .pt strong{ display:block; font-family:var(--head); font-weight:900; font-size:23px; color:var(--red); line-height:1.15 }
+  .pt .na strong{ color:#C9C9C9 }
+
+  /* أسعار حسب النوع (ساندويش / وجبة / دبل): أيقونة + سعر جنب بعض زي HOT DOG بالمثال */
+  .pairs{ display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:9px }
+  .pair{ display:flex; align-items:center; gap:7px }
+  .pair svg{ width:32px; height:27px; color:#4A4A4A; flex:none }
+  .pair .lb{ font-family:var(--head); font-weight:800; font-size:12px; color:var(--muted); display:block; line-height:1 }
+  .pair strong{ font-family:var(--head); font-weight:900; font-size:23px; color:var(--red); line-height:1.1 }
+  .pair.na strong{ color:#C9C9C9 }
+
+  .one{ display:flex; align-items:center; gap:7px; margin-top:8px }
+  .one svg{ width:32px; height:27px; color:#4A4A4A }
+  .one strong{ font-family:var(--head); font-weight:900; font-size:25px; color:var(--red) }
+
+  /* المقبلات: سطر لكل صنف */
+  .compact .it{ display:flex; align-items:baseline; gap:10px; padding:10px 16px }
+  .compact .it h3{ flex:1; font-size:19px }
+  .compact .one{ margin:0 } .compact .one strong{ font-size:20px }
 
   .empty{ display:none; text-align:center; color:var(--muted); font-weight:600; padding:40px 10px }
 
   /* ===== الفروع ===== */
-  footer{ background:var(--black); color:var(--beige); padding:36px 16px 120px }
-  footer .brand{ font-size:40px; text-align:center }
-  footer .slogan{ text-align:center; margin:4px 0 24px }
+  footer{ background:var(--red); color:#fff; padding:30px 16px 110px; margin-top:22px }
+  footer .brand{ color:#fff; font-size:44px }
+  footer .slogan{ color:#fff; margin-bottom:20px }
   .branches{ display:grid; gap:12px; max-width:520px; margin:0 auto }
-  .branch{ background:var(--charcoal); border:1px solid var(--charcoal-3); border-radius:18px; padding:16px }
-  .branch .t{ display:flex; gap:10px; align-items:flex-start }
-  .branch svg.pin{ width:24px; height:24px; flex:none; color:var(--wine-2); margin-top:2px }
-  .branch b{ display:block; font-family:var(--head); font-weight:700; color:#fff; font-size:17px }
-  .branch span{ font-size:15px; color:#CFC5B7; line-height:1.6 }
-  .branch .btn{ width:100%; margin-top:12px }
-  .call-big{ width:100%; font-size:20px !important; padding:15px !important }
+  .branch{ background:rgba(255,255,255,.12); border-radius:14px; padding:14px }
+  .branch b{ display:block; font-family:var(--head); font-weight:900; font-size:18px }
+  .branch span{ font-size:15px; line-height:1.6; opacity:.95 }
+  .branch .btn{ width:100%; margin-top:10px; background:#fff; color:var(--red); border-color:#fff }
+  .call-big{ width:100%; font-size:22px !important; background:var(--ink) !important; color:#fff !important; border-color:var(--ink) !important; padding:13px !important }
 
-  .fab{ position:fixed; left:16px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:30; display:flex; align-items:center; gap:8px; background:var(--wine); color:#fff; text-decoration:none; font-family:var(--head); font-weight:700; font-size:16px; padding:13px 19px; border-radius:999px; box-shadow:0 12px 28px rgba(138,35,51,.45) }
-  .fab svg{ width:19px; height:19px }
+  .fab{ position:fixed; left:14px; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:30; display:flex; align-items:center; gap:7px; background:var(--red); color:#fff; text-decoration:none; font-family:var(--head); font-weight:900; font-size:16px; padding:12px 18px; border-radius:999px; box-shadow:0 10px 24px rgba(210,31,38,.4) }
+  .fab svg{ width:18px; height:18px }
 
+  @media (max-width:380px){ .brand{font-size:50px} .side{ width:56px } .side span{ font-size:50px; line-height:56px } .it h3{ font-size:22px } .pt .col{ padding:0 8px } .pt strong,.pair strong{ font-size:20px } }
   @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
-  @media (max-width:440px){ .pic{ width:108px; height:108px } .pt > div{ padding:0 8px } .pt strong{ font-size:18.5px } .pt small{ font-size:11.5px } .it h3{ font-size:19.5px } .it p{ font-size:13.5px } }
-  @media (max-width:380px){ .brand{font-size:54px} .pic{ width:92px; height:92px } .side{ width:50px } .side span{ font-size:32px; line-height:50px } .it h3{ font-size:18px } .pt > div{ padding:0 6px } .pt strong{ font-size:17px } }
-  @media (min-width:600px){ .pic{ width:170px; height:170px } }
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="brand">حار <span>نار</span></div>
+<header class="top">
+  <div class="brand" id="brand"></div>
   <div class="slogan" id="slogan"></div>
   <div class="cta" id="cta"></div>
 </header>
@@ -132,11 +135,9 @@
   <nav class="tabs" id="tabs"></nav>
 </div>
 
-<main>
-  <div class="note"><span>🥤</span><span id="mealNote"></span></div>
-  <div id="menu"></div>
-  <div class="empty" id="empty">ما لقينا وجبة بهالاسم</div>
-</main>
+<div class="note" id="mealNote"></div>
+<main id="menu"></main>
+<div class="empty" id="empty">ما لقينا وجبة بهالاسم</div>
 
 <footer id="foot"></footer>
 <a class="fab" id="fab"></a>
@@ -144,78 +145,106 @@
 <script src="data.js"></script>
 <script>
 const M = window.MENU;
-const order = ["shawarma","meat","mix","sandwich","italian","snacks","burger","grills","saj","crispy","broast","grilled","farouj","rice","sides"];
-const S = order.map(id => M.sections.find(s => s.id === id)).filter(Boolean);
+const sec = id => M.sections.find(s => s.id === id);
+/* المجموعات: كل مجموعة إلها شريط عمودي، وجواها أقسام فرعية ببانر (زي BEEF و SMASH BURGER بالمثال) */
+const GROUPS = [
+  { strip: 'شاورما', subs: ['shawarma','meat','mix','sandwich'] },
+  { strip: 'سناكات', subs: ['italian','snacks'] },
+  { strip: 'برغر',   subs: ['burger'] },
+  { strip: 'مشاوي',  subs: ['grills'] },
+  { strip: 'دجاج',   subs: ['saj','crispy','broast','grilled','farouj','rice'], chicken: true },
+  { strip: 'إضافات', subs: ['sides'] }
+];
 const tel = M.phone.replace(/\s/g,'');
-const ICON = {
-  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
-  pin:'<svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>',
-  nav:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-8-8 18-2-8-8-2z"/></svg>'
-};
 const fmt = v => v.toFixed(2);
 const short = t => t.replace(/\s*\(.*\)/,'').replace(/^(ال)?وجبات\s+/,'');
 
+/* أيقونات خطية زي اللي بالمثال */
+const I = {
+  sand: '<svg viewBox="0 0 32 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11c0-5 5.5-8 12-8s12 3 12 8z"/><path d="M3 14.5h26"/><path d="M4 18c3 1.5 5-1 8 0s5 1.5 8 0 5-1.5 8 0"/><path d="M4 21h24c0 2-1.5 3-3 3H7c-1.5 0-3-1-3-3z"/><circle cx="12" cy="7" r=".4"/><circle cx="18" cy="6" r=".4"/></svg>',
+  meal: '<svg viewBox="0 0 32 26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14c0-3.5 3.5-5.5 7.5-5.5S17 10.5 17 14z"/><path d="M1.5 16.5h16"/><path d="M2 19h15c0 2-1 3-2.5 3h-10C3 22 2 21 2 19z"/><path d="M19 10l1.5 12h5L27 10z"/><path d="M20.5 10 20 4M23 10V3M25.5 10l.5-6"/><path d="M28 7h3l-1 15"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+  nav:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-8-8 18-2-8-8-2z"/></svg>'
+};
+const typeCols = ['ساندويش','وجبة','دبل','وجبة دبل'];
+const iconFor = c => c === 'ساندويش' ? I.sand : I.meal;
+
+function prices(s, it){
+  if (s.cols.length === 1){
+    const ic = s.compact ? '' : (/^ساندويش/.test(it.n) ? I.sand : I.meal);
+    return `<div class="one">${ic}<strong>${fmt(it.p[0])}</strong></div>`;
+  }
+  if (s.cols.every(c => typeCols.includes(c))){
+    return `<div class="pairs">${it.p.map((v,i) => {
+      const c = s.cols[i], lb = c.replace('وجبة دبل','دبل');
+      return `<div class="pair${v == null ? ' na' : ''}">${iconFor(c)}<div><span class="lb">${lb}</span><strong>${v == null ? '—' : fmt(v)}</strong></div></div>`; }).join('')}</div>`;
+  }
+  return `<div class="pt"><div class="ic">${I.sand}</div>${it.p.map((v,i) =>
+    `<div class="col${v == null ? ' na' : ''}"><small>${s.cols[i]}</small><strong>${v == null ? '—' : fmt(v)}</strong></div>`).join('')}</div>`;
+}
+
+document.getElementById('brand').textContent = M.name;
 document.getElementById('slogan').textContent = M.slogan;
 document.getElementById('mealNote').textContent = M.mealNote;
 document.getElementById('cta').innerHTML =
-  `<a class="btn primary" href="tel:${tel}">${ICON.phone} اطلب الآن</a>
-   <a class="btn ghost" href="#foot">${ICON.nav} مواقعنا</a>`;
+  `<a class="btn fill" href="tel:${tel}">${I.phone} اطلب الآن</a>
+   <a class="btn line" href="#foot">${I.nav} مواقعنا</a>`;
 document.getElementById('fab').href = `tel:${tel}`;
-document.getElementById('fab').innerHTML = `${ICON.phone} اتصل`;
+document.getElementById('fab').innerHTML = `${I.phone} اتصل`;
 
-document.getElementById('tabs').innerHTML = S.map((s,i) =>
-  `<a href="#${s.id}" data-id="${s.id}" class="${i===0?'on':''}">${short(s.title)}</a>`).join('');
+const order = GROUPS.flatMap(g => g.subs);
+document.getElementById('tabs').innerHTML = order.map((id,i) =>
+  `<a href="#${id}" data-id="${id}" class="${i===0?'on':''}">${short(sec(id).title)}</a>`).join('');
 
-function prices(s, it){
-  if (s.cols.length === 1) return `<div class="one">${fmt(it.p[0])}<small>د.أ</small></div>`;
-  return `<div class="pt">${it.p.map((v,i) => v == null
-    ? `<div class="na"><small>${s.cols[i].replace('وجبة دبل','دبل')}</small><strong>—</strong></div>`
-    : `<div><small>${s.cols[i].replace('وجبة دبل','دبل')}</small><strong>${fmt(v)}</strong></div>`).join('')}</div>`;
-}
-document.getElementById('menu').innerHTML = S.map(s => `
-  <section class="sec${s.compact ? ' compact' : ''}" id="${s.id}">
-    <div class="side"><span>${short(s.title)}</span></div>
-    <div class="list">
-      ${s.items.map(it => { const img = M.photoFor(s, it); return s.compact
-        ? `<div class="it" data-q="${(it.n + ' ' + s.title).toLowerCase()}"><div class="tx"><h3>${it.n}</h3></div>${prices(s, it)}</div>`
-        : `<div class="it" data-q="${(it.n + ' ' + (it.d||'') + ' ' + s.title).toLowerCase()}">
-            <div class="tx"><h3>${it.n}${s.isNew ? '<span class="badge">جديد</span>' : ''}</h3>${it.d ? `<p>${it.d}</p>` : ''}${prices(s, it)}</div>
-          </div>`; }).join('')}
+document.getElementById('menu').innerHTML = GROUPS.map(g => `
+  <section class="grp${g.chicken ? ' chicken' : ''}">
+    <div class="side"><span>${g.strip}</span></div>
+    <div class="body">
+      ${g.subs.map(id => { const s = sec(id); const showBan = g.subs.length > 1;
+        return `<div class="sub${s.compact ? ' compact' : ''}" data-sub="${id}">
+          ${showBan ? `<div class="ban" id="${id}"><h2>${s.title.replace(/\s*\(.*\)/,'')}</h2>${s.isNew ? '<span class="new">جديد</span>' : ''}</div>` : `<span class="anchor" id="${id}"></span>`}
+          ${s.items.map(it => `
+            <div class="it" data-q="${(it.n + ' ' + (it.d||'') + ' ' + s.title).toLowerCase()}">
+              <h3>${it.n}</h3>${it.d && !s.compact ? `<p>${it.d}</p>` : ''}${prices(s, it)}
+            </div>`).join('')}
+        </div>`; }).join('')}
     </div>
   </section>`).join('');
 
 document.getElementById('foot').innerHTML =
-  `<div class="brand">حار <span>نار</span></div><div class="slogan">${M.slogan}</div>
+  `<div class="brand">${M.name}</div><div class="slogan">${M.slogan}</div>
    <div class="branches">${M.branches.map(b => `
-     <div class="branch"><div class="t">${ICON.pin}<div><b>${b.t}</b><span>${b.a}</span></div></div>
-       ${b.map ? `<a class="btn wine" href="${b.map}" target="_blank" rel="noopener">${ICON.nav} افتح الموقع على الخريطة</a>` : ''}
-     </div>`).join('')}
-     <a class="btn primary call-big" href="tel:${tel}">${ICON.phone} <b>${M.phone}</b></a></div>`;
+     <div class="branch"><b>${b.t}</b><span>${b.a}</span>
+       ${b.map ? `<a class="btn" href="${b.map}" target="_blank" rel="noopener">${I.nav} افتح الموقع على الخريطة</a>` : ''}</div>`).join('')}
+     <a class="btn call-big" href="tel:${tel}">${I.phone} <b>${M.phone}</b></a></div>`;
 
 /* البحث */
 const q = document.getElementById('q');
 q.addEventListener('input', () => {
-  const v = q.value.trim().toLowerCase();
-  let any = false;
-  document.querySelectorAll('.sec').forEach(sec => {
-    let n = 0;
-    sec.querySelectorAll('.it').forEach(it => { const ok = !v || it.dataset.q.includes(v); it.style.display = ok ? '' : 'none'; if (ok) n++; });
-    sec.style.display = n ? '' : 'none'; if (n) any = true;
+  const v = q.value.trim().toLowerCase(); let any = false;
+  document.querySelectorAll('.grp').forEach(g => {
+    let gn = 0;
+    g.querySelectorAll('.sub').forEach(sb => {
+      let n = 0;
+      sb.querySelectorAll('.it').forEach(it => { const ok = !v || it.dataset.q.includes(v); it.style.display = ok ? '' : 'none'; if (ok) n++; });
+      sb.style.display = n ? '' : 'none'; gn += n;
+    });
+    g.style.display = gn ? '' : 'none'; if (gn) any = true;
   });
   document.getElementById('empty').style.display = any ? 'none' : 'block';
 });
 
-/* القسم الحالي في الشريط */
+/* القسم الحالي بالشريط */
 const tabs = [...document.querySelectorAll('.tabs a')];
 const bar = document.getElementById('tabs');
-function setOn(id){
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const id = e.target.dataset.sub;
   tabs.forEach(t => t.classList.toggle('on', t.dataset.id === id));
   const on = tabs.find(t => t.dataset.id === id);
   if (on && window.scrollY > 80) bar.scrollTo({ left: on.offsetLeft - (bar.clientWidth - on.clientWidth) / 2 });
-}
-const spy = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setOn(e.target.id)),
-  { rootMargin:'-150px 0px -65% 0px' });
-document.querySelectorAll('.sec').forEach(s => spy.observe(s));
+}), { rootMargin:'-140px 0px -65% 0px' });
+document.querySelectorAll('.sub').forEach(s => spy.observe(s));
 </script>
 </body>
 </html>
